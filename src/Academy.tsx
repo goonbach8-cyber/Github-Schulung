@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useRef,useState} from 'react'
 import {Link} from 'react-router-dom'
 import type {CourseState} from './courseState'
 import {currentStage,nextPath,points,stages} from './courseState'
@@ -34,10 +34,28 @@ export function Diagram(){
  <g fontFamily="monospace" fontWeight="bold" fontSize="14" fill="#e8f1ff"><text x="20" y="51">main</text><text x="260" y="51">Merge</text><text x="110" y="206">feature/crm</text><text x="146" y="133">Review</text></g>
  </svg>
 }
+const demoUrl=import.meta.env.BASE_URL+'GitHub-Livedemo.mp4'
+function Demo(){
+ const modal=useRef<HTMLDialogElement>(null)
+ const player=useRef<HTMLVideoElement>(null)
+ function start(){
+  modal.current?.showModal()
+  const video=player.current
+  if(video){video.currentTime=0;void video.play().catch(()=>{})}
+ }
+ return <>
+  <button className="demoStart" type="button" aria-haspopup="dialog" onClick={start}>▶ Live-Demo · 58 Sek.</button>
+  <dialog className="demoWindow" ref={modal} aria-labelledby="demoTitle" onClose={()=>player.current?.pause()}>
+   <div className="split"><h2 id="demoTitle">Vom Repository zum Mini-CRM</h2><button className="secondary" onClick={()=>modal.current?.close()}>Schliessen ×</button></div>
+   <video ref={player} controls playsInline preload="none" src={demoUrl} aria-label="GitHub-Kurzdemo mit deutschen Texteinblendungen" />
+   <div className="split"><span>58 Sekunden · Ohne Ton · Beispiel aus der Simulation</span><a href={demoUrl} download="GitHub-Livedemo.mp4">MP4 herunterladen ↓</a></div>
+  </dialog>
+ </>
+}
 export function Banner({state}:{state:CourseState}){
  return <section className="banner"><div><p className="kicker">MODUL 219　 /　 2 × 45 MIN.</p><h1>GitHub in der Praxis</h1>
  <p>Vom ersten Commit bis zur Website. Baue mit deinem Team ein Mini-CRM und teste es im Browser.</p>
- {state.assessment?<Link className="primary" to={nextPath(state)}>{currentStage(state)?'Weiterlernen':'Zur Auswertung'} →</Link>:<button className="primary" onClick={()=>document.getElementById('quickcheck')?.scrollIntoView()}>Quick-Check starten →</button>}</div><Diagram/></section>
+ <div className="demoActions"><Demo/>{state.assessment?<Link className="primary" to={nextPath(state)}>{currentStage(state)?'Weiterlernen':'Zur Auswertung'} →</Link>:<button className="primary" onClick={()=>document.getElementById('quickcheck')?.scrollIntoView()}>Quick-Check starten →</button>}</div></div><Diagram/></section>
 }
 export function Badges({state}:{state:CourseState}){
  return <section className="panel trophies"><div className="split"><h2>Deine Abzeichen</h2><strong>{points(state)} / 400 Punkte</strong></div>
