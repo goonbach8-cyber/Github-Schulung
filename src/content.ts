@@ -487,7 +487,7 @@ export const sections: [string,string,string,string,string][] = [
     "04",
     "Navigator Challenge",
     "10 Min.",
-    "Fünf Navigationsrätsel lösen, Punkte sammeln und Abzeichen erhalten."
+    "Zehn Fragen zu Navigation und Praxis lösen, Punkte sammeln und Abzeichen erhalten."
   ]
 ]
 // Reale, freigegebene Forms-URLs hier eintragen; leere Werte aktivieren nur die lokale Übung.

@@ -30,3 +30,11 @@ Der Quick-Check schaltet die Grundlagen frei; jedes Kernmodul benötigt einen be
 
 ## Lernstudio
 Vier aufeinander aufbauende Lernschritte pro Kernmodul, interaktive Versionshistorie, Begriffszuordnung, Branch-Visualisierung, GitHub-Navigationsmissionen und Repository-Sandbox. Quick-Check blendet zusätzliche Einstiegserklärungen ein. Jeder absolvierte Schritt und sein Ergebnis werden im bestehenden lokalen Kurszustand gespeichert. Das Nachschlagewerk ist jederzeit als Lernhilfe zugänglich; Modul-URLs bleiben geschützt durch die Lernlogik. Die Simulation erstellt keine echten GitHub-Objekte. Die bestehenden Abschlussprüfungen bleiben verbindlich.
+
+## GitHub Studio · Modul 219
+- Die 17 Kapitel haben je ein konkretes Lernziel. Die Handbuchsuche durchsucht auch die Unterkapitel.
+- Der Lernpfad vergibt fünf Abzeichen und maximal 400 Punkte. Der Quick-Check zählt als Einstieg ohne Punkte. Die drei Modulchecks bringen je 100 Punkte. Im Abschlusstest ergeben zehn Fragen je zehn Punkte, bestanden ab acht richtigen Antworten. Der beste bestandene Versuch zählt.
+- Das Deployment-Labor unter #/werkstatt ist auch ohne Anmeldung erreichbar. Im Praxismodul folgt es auf die Repository-Übungen. Es simuliert Upload, Copilot, Review und Netlify lokal. Die Vorschau lädt das echte statische Mini-CRM. Die Übung startet beim Verlassen neu und ist keine weitere Freischaltbedingung.
+- Im Abschluss kann ein Name für den Ausdruck eingegeben werden. Das Zertifikat ist ein lokaler Lernnachweis. Der Name wird nicht in den Kurszustand geschrieben.
+- Unterrichtsvorschlag für die 45 Minuten Praxis — 15 Minuten Repository, README und Issue, 15 Minuten Mini-CRM und Deployment-Labor, 10 Minuten Transfer am freigegebenen Projekt, 5 Minuten Wissenscheck. Das externe Video eignet sich zur Vertiefung.
+- Die PDF-Datei liegt unter public/GitHub-Spickzettel.pdf. Nur für die einzelne Mini-CRM-Datei gilt die Netlify-Konfiguration ohne Build-Schritt. Die Lernplattform selbst wird weiterhin mit Vite für GitHub Pages gebaut.
