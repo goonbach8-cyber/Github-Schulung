@@ -34,21 +34,20 @@ export function Diagram(){
  <g fontFamily="monospace" fontWeight="bold" fontSize="14" fill="#e8f1ff"><text x="20" y="51">main</text><text x="260" y="51">Merge</text><text x="110" y="206">feature/crm</text><text x="146" y="133">Review</text></g>
  </svg>
 }
-const demoUrl=import.meta.env.BASE_URL+'GitHub-Livedemo.mp4'
+const demoUrl='https://www.youtube.com/watch?v=wJG9k1EmD24&t=222s'
 function Demo(){
  const modal=useRef<HTMLDialogElement>(null)
- const player=useRef<HTMLVideoElement>(null)
- function start(){
-  modal.current?.showModal()
-  const video=player.current
-  if(video){video.currentTime=0;void video.play().catch(()=>{})}
+ const [playing,setPlaying]=useState(false)
+ const label='▶ YouTube · GitHub in 2 Min.'
+ if(window.location.protocol==='file:'){
+  return <a className="demoStart" href={demoUrl} target="_blank" rel="noopener noreferrer">{label} ↗</a>
  }
  return <>
-  <button className="demoStart" type="button" aria-haspopup="dialog" onClick={start}>▶ Live-Demo · 58 Sek.</button>
-  <dialog className="demoWindow" ref={modal} aria-labelledby="demoTitle" onClose={()=>player.current?.pause()}>
-   <div className="split"><h2 id="demoTitle">Vom Repository zum Mini-CRM</h2><button className="secondary" onClick={()=>modal.current?.close()}>Schliessen ×</button></div>
-   <video ref={player} controls playsInline preload="none" src={demoUrl} aria-label="GitHub-Kurzdemo mit deutschen Texteinblendungen" />
-   <div className="split"><span>58 Sekunden · Ohne Ton · Beispiel aus der Simulation</span><a href={demoUrl} download="GitHub-Livedemo.mp4">MP4 herunterladen ↓</a></div>
+  <button className="demoStart" type="button" aria-haspopup="dialog" onClick={()=>{setPlaying(true);modal.current?.showModal()}}>{label}</button>
+  <dialog className="demoWindow" ref={modal} aria-labelledby="demoTitle" onClose={()=>setPlaying(false)}>
+   <div className="split"><h2 id="demoTitle">Dein erstes Git-Repo auf GitHub</h2><button className="secondary" onClick={()=>modal.current?.close()}>Schliessen ×</button></div>
+   {playing&&<iframe title="YouTube – Repository auf GitHub erstellen und Code hochladen" src="https://www.youtube-nocookie.com/embed/wJG9k1EmD24?start=222&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>}
+   <div className="split"><span>Deutsch · ab 3:42 · Ein lokales Git-Projekt ist bereits vorbereitet.</span><a href={demoUrl} target="_blank" rel="noopener noreferrer">Direkt auf YouTube ansehen ↗</a></div>
   </dialog>
  </>
 }
